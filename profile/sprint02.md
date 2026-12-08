@@ -26,3 +26,7 @@ Les tests de chaque processus (Orchestrator, Extract, Transform, Load) réussiss
 En partant des données extraites est capable de prendre les informations provenant de la section "VOS INFORMATIONS PERSONNELLES"
 
 ### Load
+- **Refonte vers le socle v2 agnostique du cloud** : suppression du couplage AWS S3 (`S3Adapter`) et de la génération SQL (déplacée vers Transform), remplacement par un client HTTP générique (`HttpFileDownloader`) consommant uniquement des URLs (pré-signées ou publiques) avec gestion des timeouts et des URLs expirées (`403`/`410`).
+- **API REST & Contrat** : exposition de la route orientée ressource `POST /{provider}`, remplacement du champ générique `link` par des champs explicites `*Url` (`sourcePdfUrl`, `extractUrl`, `transformUrl`, `ddlUrl`, `dmlUrl`), documentation Swagger à jour et gestion stricte des codes HTTP (`200`, `400`, `422`, `502`, `504`, `500`).
+- **Architecture modulaire & Configuration** : mise en place du contrat commun `ILoadModule` + `LoadService` + container IoC (`tsyringe`), et séparation de la config statique (`settings.json`) et des variables d'environnement multi-stages (`env.ts`, `.env.example`) pour travailler en parallèle sans conflit sur les 4 modules (archivage technique + archivage métier Google Drive d'un côté ; exécution SQL DDL/DML + logs de l'autre).
+- **Qualité & Validation** : suite de tests automatisés (`health`, `docs`, `load`, `loadService`, `httpFileDownloader`) et revue de PR validée à deux avant l'implémentation des modules.
