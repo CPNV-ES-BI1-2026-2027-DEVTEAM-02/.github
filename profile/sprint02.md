@@ -3,7 +3,7 @@
 ## Objectif de Sprint
 On retrouve dans une base de donnée les données extraite du pdf dans des tables qui sont en cohérance avec le métier.
 ## Durée du sprint
-Jusqu'au 17 Décembre
+Jusqu'au 18 Décembre
 
 ## DoD
 L'orchestrator reçoit et attend bien le retour de chaque job avant d'effectuer le prochain et se termine en fin de processus
