@@ -21,6 +21,10 @@ Les tests de chaque processus (Orchestrator, Extract, Transform, Load) réussiss
 ### Orchestrator 
 
 ### Extract
+- Ne plus générer de lien expirant, cette responsabilité est dédiée à l'Orchestrator
+- Faire le changement d'un lien retourné en une liste de URLs des fichiers extraits (migration de link à URLs)
+- Rendre le fournisseur de stockage configurable (actuellement visé sur S3 par défaut), donnant la possibilité de changer de fournisseur par la suite
+- Rendre la source et la destination dynamiques (plus de point A / point B en dur)
 
 ### Transform
 En partant des données extraites est capable de prendre les informations provenant de la section "VOS INFORMATIONS PERSONNELLES"
