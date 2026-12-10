@@ -10,7 +10,7 @@ L'orchestrator reçoit et attend bien le retour de chaque job avant d'effectuer 
 
 L'Extraction retourne bien une URL pointant sur le dossier S3 contenant le/les pdf extraits correspondant à la demande.
 
-Le Transform renvoie un Json formé correctement par rapport aux données ciblées, celles-ci seront stockées dans le dossier relié au transform dans le S3
+Le Transform renvoie un Json, ddl et ddm formé correctement par rapport aux données ciblées, celles-ci seront stockées dans le dossier relié au transform dans le S3
 
 Le Load expose un endpoint REST POST /{provider} agnostique du fournisseur cloud (consommation par URLs uniquement), gère les codes HTTP et l'expiration des URLs, et est structuré de manière modulaire (ILoadModule) avec une configuration externalisée (.env multi-stages / settings.json).
 Les tests automatisés de chaque microservice (Orchestrator, Extract, Transform, Load) passent et la documentation Swagger est générée et accessible."
