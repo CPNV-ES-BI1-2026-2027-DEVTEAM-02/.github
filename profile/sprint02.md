@@ -28,7 +28,9 @@ Les tests de chaque processus (Orchestrator, Extract, Transform, Load) réussiss
 - Rendre la source et la destination dynamiques (plus de point A / point B en dur)
 
 ### Transform
-En partant des données extraites est capable de prendre les informations provenant de la section "VOS INFORMATIONS PERSONNELLES"
+- Rendre la configuration plus global et paramètrable
+- Renvoyer 3 fichier au lieux d'un par rapport a précédement (JSON, ddl, ddm)
+- recevoir une liste d'URL plûtot qu'un seul
 
 ### Load
 - **Refonte vers le socle v2 agnostique du cloud** : suppression du couplage AWS S3 (`S3Adapter`) et de la génération SQL (déplacée vers Transform), remplacement par un client HTTP générique (`HttpFileDownloader`) consommant uniquement des URLs (pré-signées ou publiques) avec gestion des timeouts et des URLs expirées (`403`/`410`).
