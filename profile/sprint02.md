@@ -12,7 +12,8 @@ L'Extraction retourne bien une URL pointant sur le dossier S3 contenant le/les p
 
 Le Transform renvoie un Json formé correctement par rapport aux données ciblées, celles-ci seront stockées dans le dossier relié au transform dans le S3
 
-Le load sera capable en partant des données JSON extraites de retourner une Transaction SQL suivant les bonnes pratiques et syntaxe SQL
+Le Load expose un endpoint REST POST /{provider} agnostique du fournisseur cloud (consommation par URLs uniquement), gère les codes HTTP et l'expiration des URLs, et est structuré de manière modulaire (ILoadModule) avec une configuration externalisée (.env multi-stages / settings.json).
+Les tests automatisés de chaque microservice (Orchestrator, Extract, Transform, Load) passent et la documentation Swagger est générée et accessible."
 
 Les tests de chaque processus (Orchestrator, Extract, Transform, Load) réussissent
 
