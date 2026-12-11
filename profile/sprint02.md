@@ -19,7 +19,19 @@ Les tests de chaque processus (Orchestrator, Extract, Transform, Load) réussiss
 
 ## Détails du sprint
 
-### Orchestrator 
+### Orchestrator
+- **Contrat** : migration de `link` vers `urls` (`urls` pour une liste, `xxxUrl` pour une URL seule) ; l'orchestrator transmet la réponse de chaque service au suivant, en ajoutant le `provider` à chaque appel
+- **API REST** : retour `201` à la création d'un processus, codes d'erreur existants conservés (`400`, `502`, `500`), Swagger à jour
+- **Qualité** : tests automatisés du flux complet avec services mockés
+
+### Déploiement
+- **Périmètre** : déploiement des ETL des deux équipes sur une seule instance EC2 (Debian 13), chaque équipe avec ses propres conteneurs et son API Gateway
+- **Infrastructure reproductible** : scripts `setup.sh` (disque de données monté sur `/var/lib/docker`, installation de Docker) et `deploy.sh`, pour reconstruire l'infra depuis zéro ; images de sauvegarde de l'instance
+- **Reverse proxy** : Caddy en frontal, HTTPS automatique et redirection 80 → 443, chaque FQDN redirigé vers l'API Gateway de son équipe
+- **docker-compose** : healthchecks, démarrage ordonné, redémarrage automatique, base de données unique partagée par les deux équipes, données persistées dans des volumes Docker
+- **Configuration** : `.env` par environnement, sans secret commité ; durée d'expiration des URLs (`URL_EXPIRATION_SECONDS`) et contexte du bucket (`S3_CONTEXT`) définis une seule fois et transmis aux services
+- **CI/CD** : build et push des images via GitHub Actions ; déploiement déclenché uniquement sur un tag de production
+- **Documentation** : schéma d'architecture et procédure de déploiement
 
 ### Extract
 - Ne plus générer de lien expirant, cette responsabilité est dédiée à l'Orchestrator
