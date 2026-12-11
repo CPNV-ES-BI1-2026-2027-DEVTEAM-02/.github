@@ -1,7 +1,7 @@
 # Sprint Backlog
 
 ## Objectif de Sprint
-On retrouve dans une base de donnée les données extraite du pdf dans des tables qui sont en cohérance avec le métier.
+On retrouve dans une base de donnée les données extraite du pdf dans des tables qui font sens au métier.
 ## Durée du sprint
 Jusqu'au 18 Décembre
 
